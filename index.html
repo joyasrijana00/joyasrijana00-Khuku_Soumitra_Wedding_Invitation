@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#390914" />
+    <title>শুভ বিবাহ | খুকু ও সৌমিত্র</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --wine: #390914;
+        --wine2: #5b1024;
+        --red: #7b1e32;
+        --gold: #d8b66a;
+        --gold2: #f4dfa0;
+        --cream: #fff5df;
+        --ink: #3c1720;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: #24060e;
+        color: var(--cream);
+        font-family: "Noto Serif Bengali", serif;
+        overflow-x: hidden;
+      }
+      .petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        overflow: hidden;
+      }
+      .petal {
+        position: absolute;
+        top: -35px;
+        width: 13px;
+        height: 19px;
+        background: radial-gradient(
+          ellipse at 35% 30%,
+          #ffd6d4,
+          #c64c63 60%,
+          #7b1e32
+        );
+        border-radius: 80% 0 80% 0;
+        opacity: 0.72;
+        animation: fall linear infinite;
+        filter: drop-shadow(0 2px 2px #17030a);
+      }
+      @keyframes fall {
+        to {
+          transform: translate3d(var(--drift), 110vh, 0) rotate(760deg);
+          opacity: 0.08;
+        }
+      }
+      .glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at 50% 20%,
+          #8b243022,
+          transparent 55%
+        );
+        z-index: 0;
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1080px;
+        margin: auto;
+        padding: 22px;
+      }
+      .hero {
+        min-height: 96vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 48px 15px;
+        position: relative;
+      }
+      .frame {
+        width: min(900px, 100%);
+        padding: clamp(26px, 6vw, 68px) clamp(18px, 6vw, 70px);
+        position: relative;
+        background: linear-gradient(
+          145deg,
+          #5a1225ee,
+          #300811f5 55%,
+          #511123ee
+        );
+        border: 1px solid var(--gold);
+        box-shadow:
+          0 0 0 7px #d8b66a18,
+          0 0 0 10px #d8b66a55,
+          0 30px 90px #100107aa;
+        clip-path: polygon(
+          0 3%,
+          3% 3%,
+          3% 0,
+          97% 0,
+          97% 3%,
+          100% 3%,
+          100% 97%,
+          97% 97%,
+          97% 100%,
+          3% 100%,
+          3% 97%,
+          0 97%
+        );
+      }
+      .frame:before,
+      .frame:after {
+        content: "❧";
+        position: absolute;
+        color: var(--gold);
+        font-size: clamp(35px, 7vw, 68px);
+        opacity: 0.9;
+      }
+      .frame:before {
+        top: 12px;
+        left: 20px;
+      }
+      .frame:after {
+        bottom: 12px;
+        right: 20px;
+        transform: rotate(180deg);
+      }
+      .ornament {
+        color: var(--gold2);
+        letter-spacing: 9px;
+        font-size: 22px;
+        margin: 10px;
+      }
+      .eyebrow {
+        color: var(--gold2);
+        letter-spacing: 3px;
+        font-size: clamp(12px, 2vw, 15px);
+      }
+      h1 {
+        font-family: "Tiro Bangla", serif;
+        font-size: clamp(38px, 8vw, 76px);
+        line-height: 1.35;
+        margin: 20px 0 8px;
+        color: #fff0c8;
+        text-shadow: 0 3px 18px #e0ad4c55;
+      }
+      .names {
+        font-family: "Tiro Bangla", serif;
+        font-size: clamp(27px, 5vw, 43px);
+        color: var(--gold2);
+        line-height: 1.8;
+      }
+      .amp {
+        font-family: serif;
+        color: #fff0c8;
+        font-style: italic;
+        font-size: 30px;
+      }
+      .intro {
+        max-width: 650px;
+        margin: 20px auto;
+        color: #f8e8d3;
+        line-height: 2;
+        font-size: clamp(15px, 2vw, 18px);
+      }
+      .date-pill {
+        display: inline-block;
+        border: 1px solid var(--gold);
+        padding: 12px 28px;
+        margin-top: 20px;
+        color: var(--gold2);
+        letter-spacing: 1px;
+        background: #21050b55;
+      }
+      .scroll {
+        margin-top: 35px;
+        color: #e8cb88;
+        font-size: 12px;
+        letter-spacing: 3px;
+        animation: bob 2s infinite;
+      }
+      @keyframes bob {
+        50% {
+          transform: translateY(7px);
+        }
+      }
+      section {
+        padding: 70px 0;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .section-title .small {
+        color: var(--gold);
+        letter-spacing: 3px;
+        font-size: 12px;
+      }
+      .section-title h2 {
+        font-family: "Tiro Bangla", serif;
+        font-size: clamp(29px, 5vw, 43px);
+        font-weight: 400;
+        color: #ffedc2;
+        margin: 9px 0;
+      }
+      .section-title p {
+        color: #d9bcae;
+        margin: 0;
+      }
+      .royal-card {
+        background: linear-gradient(135deg, #fff6e7, #f3dfb9);
+        color: var(--ink);
+        border: 1px solid #d4ad5e;
+        outline: 1px solid #d4ad5e;
+        outline-offset: 7px;
+        box-shadow: 0 20px 55px #10010777;
+        position: relative;
+        overflow: hidden;
+      }
+      .royal-card:before {
+        content: "✿";
+        position: absolute;
+        top: -22px;
+        right: 18px;
+        font-size: 100px;
+        color: #a72f4214;
+      }
+      .welcome {
+        max-width: 790px;
+        margin: auto;
+        text-align: center;
+        padding: clamp(28px, 6vw, 58px);
+      }
+      .welcome .topline {
+        color: #9a6729;
+        letter-spacing: 4px;
+        font-size: 12px;
+      }
+      .welcome h3 {
+        font-family: "Tiro Bangla", serif;
+        font-size: clamp(25px, 4vw, 36px);
+        color: #64172b;
+        margin: 18px 0;
+      }
+      .welcome p {
+        line-height: 2.1;
+        font-size: 16px;
+        margin: 12px auto;
+        max-width: 650px;
+      }
+      .divider {
+        color: #a77b38;
+        font-size: 24px;
+        letter-spacing: 8px;
+        margin: 18px;
+      }
+      .couple {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 25px;
+        align-items: center;
+        max-width: 850px;
+        margin: auto;
+      }
+      .person {
+        text-align: center;
+        padding: 24px 18px;
+      }
+      .portrait {
+        width: min(220px, 100%);
+        aspect-ratio: 4/5;
+        margin: 0 auto 18px;
+        border: 5px double #b88c43;
+        background: linear-gradient(145deg, #f8e7c8, #d8b982);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        box-shadow: 0 12px 25px #1b071044;
+      }
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .portrait .placeholder {
+        display: none;
+      }
+      .portrait .placeholder {
+        font-size: 56px;
+        color: #9a6b36;
+      }
+      .person h3 {
+        font-family: "Tiro Bangla", serif;
+        font-size: 27px;
+        color: #ffe8b5;
+        margin: 8px;
+      }
+      .person p {
+        color: #d9bcae;
+        font-size: 13px;
+      }
+      .heart {
+        font-size: 45px;
+        color: #d8b66a;
+        text-shadow: 0 0 20px #d8b66a66;
+      }
+      .events {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .event {
+        padding: 30px 22px;
+        text-align: center;
+        min-height: 260px;
+      }
+      .event .symbol {
+        font-size: 36px;
+        color: #a87b38;
+      }
+      .event h3 {
+        font-family: "Tiro Bangla", serif;
+        font-size: 25px;
+        color: #65172b;
+        margin: 12px 0;
+      }
+      .event .when {
+        font-weight: 700;
+        color: #8b5725;
+        margin: 12px 0;
+      }
+      .event p {
+        line-height: 1.9;
+        font-size: 14px;
+      }
+      .countbox {
+        max-width: 780px;
+        margin: auto;
+        text-align: center;
+        padding: 32px 18px;
+        border-top: 1px solid #b98e4b;
+        border-bottom: 1px solid #b98e4b;
+      }
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: clamp(10px, 3vw, 30px);
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      .unit {
+        min-width: 82px;
+        padding: 15px 10px;
+        border: 1px solid #b98e4b;
+        background: #fff7e7;
+        color: #64172b;
+      }
+      .unit strong {
+        display: block;
+        font-family: serif;
+        font-size: 34px;
+        color: #7b1e32;
+      }
+      .unit span {
+        font-size: 12px;
+        color: #8c6637;
+      }
+      .venue {
+        max-width: 760px;
+        margin: auto;
+        text-align: center;
+        padding: 36px 25px;
+      }
+      .venue h3 {
+        font-family: "Tiro Bangla", serif;
+        font-size: 30px;
+        color: #64172b;
+      }
+      .venue p {
+        line-height: 2;
+      }
+      .mapbtn,
+      .rsvpbtn {
+        display: inline-block;
+        margin: 12px 6px 0;
+        padding: 12px 22px;
+        background: #64172b;
+        color: #fff0d0;
+        text-decoration: none;
+        border: 1px solid #bd9550;
+        letter-spacing: 0.5px;
+        transition: 0.25s;
+      }
+      .mapbtn:hover,
+      .rsvpbtn:hover {
+        background: #8b263d;
+        transform: translateY(-2px);
+      }
+      .closing {
+        text-align: center;
+        padding: 65px 15px 90px;
+      }
+      .closing h2 {
+        font-family: "Tiro Bangla", serif;
+        color: #f4dfa0;
+        font-size: clamp(30px, 5vw, 45px);
+        font-weight: 400;
+      }
+      .closing p {
+        color: #e5cfc1;
+        line-height: 2;
+      }
+      .footer {
+        border-top: 1px solid #8d6538;
+        text-align: center;
+        padding: 20px;
+        color: #b99b83;
+        font-size: 12px;
+      }
+      .lang {
+        position: fixed;
+        z-index: 30;
+        right: 16px;
+        top: 15px;
+        background: #4a1020;
+        color: #ffe8b5;
+        border: 1px solid #cba45d;
+        padding: 9px 13px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .music-note {
+        position: fixed;
+        left: 14px;
+        bottom: 14px;
+        z-index: 30;
+        color: #e7c987;
+        font-size: 11px;
+        opacity: 0.7;
+        pointer-events: none;
+      }
+      .fade {
+        animation: fadeUp 1.2s both;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 720px) {
+        .couple {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .heart {
+          font-size: 32px;
+        }
+        .portrait {
+          width: 175px;
+        }
+        .events {
+          grid-template-columns: 1fr;
+        }
+        .event {
+          min-height: auto;
+        }
+        .hero {
+          min-height: 90vh;
+        }
+        .wrap {
+          padding: 15px;
+        }
+        .frame {
+          clip-path: none;
+          border-radius: 3px;
+        }
+        .frame:before {
+          top: 5px;
+          left: 9px;
+        }
+        .frame:after {
+          bottom: 5px;
+          right: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="petals" id="petals"></div>
+    <button class="lang" id="langBtn" onclick="toggleLang()">English</button>
+    <main class="wrap">
+      <header class="hero">
+        <div class="frame fade">
+          <div class="ornament">✦ ❀ ✦</div>
+          <div
+            class="eyebrow"
+            data-bn="শুভ বিবাহের আমন্ত্রণ"
+            data-en="A ROYAL WEDDING INVITATION"
+          >
+            শুভ বিবাহের আমন্ত্রণ
+          </div>
+          <h1 data-bn="শুভ পরিণয়" data-en="The Wedding">শুভ পরিণয়</h1>
+          <div class="names">
+            <span data-bn="খুকু জানা" data-en="Khuku Jana">খুকু জানা</span>
+            <div class="amp">&amp;</div>
+            <span data-bn="সৌমিত্র পাল" data-en="Soumitra Paul"
+              >সৌমিত্র পাল</span
+            >
+          </div>
+          <p
+            class="intro"
+            data-bn="দুটি হৃদয়ের নতুন পথচলার এই শুভক্ষণে, আপনাদের সস্নেহ উপস্থিতি ও আশীর্বাদ আমাদের একান্ত কাম্য। আনন্দের এই দিনে আমাদের পাশে থেকে মুহূর্তটিকে স্মরণীয় করে তুলবেন।"
+            data-en="As two hearts begin a beautiful new journey, your gracious presence and blessings would mean the world to us. Please join our families and make this celebration unforgettable."
+          >
+            দুটি হৃদয়ের নতুন পথচলার এই শুভক্ষণে, আপনাদের সস্নেহ উপস্থিতি ও
+            আশীর্বাদ আমাদের একান্ত কাম্য। আনন্দের এই দিনে আমাদের পাশে থেকে
+            মুহূর্তটিকে স্মরণীয় করে তুলবেন।
+          </p>
+          <div
+            class="date-pill"
+            data-bn="১২ ফেব্রুয়ারি ২০২৭ • শুক্রবার"
+            data-en="12 FEBRUARY 2027 • FRIDAY"
+          >
+            ১২ ফেব্রুয়ারি ২০২৭ • শুক্রবার
+          </div>
+          <div
+            class="scroll"
+            data-bn="নিচে স্ক্রল করুন  ↓"
+            data-en="SCROLL TO EXPLORE  ↓"
+          >
+            নিচে স্ক্রল করুন ↓
+          </div>
+        </div>
+      </header>
+      <section>
+        <div class="section-title">
+          <div class="small">WITH LOVE & BLESSINGS</div>
+          <h2 data-bn="আমাদের আমন্ত্রণ" data-en="A heartfelt invitation">
+            আমাদের আমন্ত্রণ
+          </h2>
+        </div>
+        <div class="royal-card welcome">
+          <div class="topline">❦ INVITATION ❦</div>
+          <h3
+            data-bn="শ্রীশ্রী প্রজাপতয়ে নমঃ"
+            data-en="With the blessings of the Almighty"
+          >
+            শ্রীশ্রী প্রজাপতয়ে নমঃ
+          </h3>
+          <div class="divider">✧ ❀ ✧</div>
+          <p
+            data-bn="পরম করুণাময়ের আশীর্বাদে আমাদের পরিবারের এক আনন্দময় শুভ অনুষ্ঠানে আপনাকে ও আপনার পরিবারকে আন্তরিকভাবে আমন্ত্রণ জানাই। নবদম্পতির জীবনের এই নতুন অধ্যায়ে আপনাদের ভালোবাসা, আশীর্বাদ ও উপস্থিতি আমাদের পরম প্রাপ্তি।"
+            data-en="With the blessings of the Almighty, we warmly invite you and your family to celebrate a joyful occasion with us. Your love, blessings and presence will make the beginning of this new chapter truly special."
+          >
+            পরম করুণাময়ের আশীর্বাদে আমাদের পরিবারের এক আনন্দময় শুভ অনুষ্ঠানে
+            আপনাকে ও আপনার পরিবারকে আন্তরিকভাবে আমন্ত্রণ জানাই। নবদম্পতির জীবনের
+            এই নতুন অধ্যায়ে আপনাদের ভালোবাসা, আশীর্বাদ ও উপস্থিতি আমাদের পরম
+            প্রাপ্তি।
+          </p>
+          <div class="divider">❧ ✦ ❧</div>
+          <p
+            data-bn="সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করবেন।"
+            data-en="Please grace the occasion with your presence and bless the couple."
+          >
+            সপরিবারে উপস্থিত থেকে নবদম্পতিকে আশীর্বাদ করবেন।
+          </p>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <div class="small">THE BRIDE & THE GROOM</div>
+          <h2 data-bn="শুভ বন্ধনে" data-en="Two souls, one journey">
+            শুভ বন্ধনে
+          </h2>
+          <p
+            data-bn="দুটি পরিবার, এক নতুন গল্প"
+            data-en="Two families, one beautiful story"
+          >
+            দুটি পরিবার, এক নতুন গল্প
+          </p>
+        </div>
+        <div class="couple">
+          <div class="person">
+            <div class="portrait">
+              <img id="brideImg" src="bride.jpg" alt="Bride" />
+            </div>
+            <h3 data-bn="খুকু জানা" data-en="Khuku Jana">খুকু জানা</h3>
+            <p data-bn="শুভলগ্নের কনে" data-en="The beautiful bride">
+              শুভলগ্নের কনে
+            </p>
+          </div>
+          <div class="heart">♡</div>
+          <div class="person">
+            <div class="portrait">
+              <img id="groomImg" src="groom.jpg" alt="Groom" />
+            </div>
+            <h3 data-bn="সৌমিত্র পাল" data-en="Soumitra Paul">সৌমিত্র পাল</h3>
+            <p data-bn="শুভলগ্নের বর" data-en="The handsome groom">
+              শুভলগ্নের বর
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <div class="small">SAVE THE DATE</div>
+          <h2 data-bn="অনুষ্ঠানের দিনক্ষণ" data-en="Wedding celebrations">
+            অনুষ্ঠানের দিনক্ষণ
+          </h2>
+          <p
+            data-bn="আনন্দ, ভালোবাসা আর উৎসবের তিনটি মুহূর্ত"
+            data-en="Three beautiful moments of celebration"
+          >
+            আনন্দ, ভালোবাসা আর উৎসবের তিনটি মুহূর্ত
+          </p>
+        </div>
+        <div class="events">
+          <article class="royal-card event">
+            <div class="symbol">❀</div>
+            <h3 data-bn="গায়ে হলুদ" data-en="Gaye Holud">গায়ে হলুদ</h3>
+            <div
+              class="when"
+              data-bn="১২ ফেব্রুয়ারি ২০২৭ • দুপুর ২:০০"
+              data-en="12 February 2027 • 2:00 PM"
+            >
+              ১২ ফেব্রুয়ারি ২০২৭ • দুপুর ২:০০
+            </div>
+            <p
+              data-bn="হলুদের রঙে রঙিন হোক আনন্দের সূচনা।"
+              data-en="Let the festivities begin in the golden glow of turmeric and joy."
+            >
+              হলুদের রঙে রঙিন হোক আনন্দের সূচনা।
+            </p>
+          </article>
+          <article class="royal-card event">
+            <div class="symbol">♡</div>
+            <h3 data-bn="শুভ বিবাহ" data-en="Wedding Ceremony">শুভ বিবাহ</h3>
+            <div
+              class="when"
+              data-bn="১২ ফেব্রুয়ারি ২০২৭ • রাত ১১:৩৫"
+              data-en="12 February 2027 • 11:35 PM"
+            >
+              ১২ ফেব্রুয়ারি ২০২৭ • রাত ১১:৩৫
+            </div>
+            <p
+              data-bn="শুভদৃষ্টির পবিত্র মুহূর্তে বাঁধা পড়বে দুটি মন।"
+              data-en="Two hearts unite in a sacred promise of forever."
+            >
+              শুভদৃষ্টির পবিত্র মুহূর্তে বাঁধা পড়বে দুটি মন।
+            </p>
+          </article>
+          <article class="royal-card event">
+            <div class="symbol">✦</div>
+            <h3 data-bn="বৌভাত" data-en="Bou Bhat">বৌভাত</h3>
+            <div
+              class="when"
+              data-bn="১৩ ফেব্রুয়ারি ২০২৭ • সময় পরে জানানো হবে"
+              data-en="13 February 2027 • Time to be announced"
+            >
+              ১৩ ফেব্রুয়ারি ২০২৭ 
+            </div>
+            <p
+              data-bn="নতুন সম্পর্কের আনন্দ ভাগ করে নেওয়ার আরেকটি বিশেষ দিন।"
+              data-en="Another special day to celebrate togetherness and new beginnings."
+            >
+              নতুন সম্পর্কের আনন্দ ভাগ করে নেওয়ার আরেকটি বিশেষ দিন।
+            </p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <div class="small">COUNTING DOWN TO FOREVER</div>
+          <h2 data-bn="শুভদিনের অপেক্ষায়" data-en="The countdown begins">
+            শুভদিনের অপেক্ষায়
+          </h2>
+        </div>
+        <div class="countbox">
+          <div data-bn="আর মাত্র" data-en="Only">আর মাত্র</div>
+          <div class="countdown">
+            <div class="unit">
+              <strong id="days">--</strong
+              ><span data-bn="দিন" data-en="DAYS">দিন</span>
+            </div>
+            <div class="unit">
+              <strong id="hours">--</strong
+              ><span data-bn="ঘণ্টা" data-en="HOURS">ঘণ্টা</span>
+            </div>
+            <div class="unit">
+              <strong id="mins">--</strong
+              ><span data-bn="মিনিট" data-en="MINUTES">মিনিট</span>
+            </div>
+            <div class="unit">
+              <strong id="secs">--</strong
+              ><span data-bn="সেকেন্ড" data-en="SECONDS">সেকেন্ড</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">
+          <div class="small">THE CELEBRATION PLACE</div>
+          <h2 data-bn="অনুষ্ঠানস্থল" data-en="The venue">অনুষ্ঠানস্থল</h2>
+        </div>
+        <div class="royal-card venue">
+          <div class="symbol">⌖</div>
+          <h3
+            data-bn="তারেন্দ্রনাথ জানার নিজ বাসভবন"
+            data-en="Tarendranath Jana Nijo Basvobon"
+          >
+            তরেন্দ্রনাথ জানার নিজ বাসভবন
+          </h3>
+          <p
+            data-bn="খণ্ডখোলা, রঘুনাথবাড়ি<br>পশ্চিমবঙ্গ, ভারত"
+            data-en="Khandakhola, Raghunathbari<br>West Bengal, India"
+          >
+            খণ্ডখোলা, রঘুনাথবাড়ি<br />পশ্চিমবঙ্গ, ভারত
+          </p>
+          <a
+            class="mapbtn"
+            target="_blank"
+            rel="noopener"
+            href="https://maps.app.goo.gl/CTwMvB7Y6qh1U9uv6"
+            data-bn="গুগল ম্যাপে দেখুন ↗"
+            data-en="Open in Google Maps ↗"
+            >গুগল ম্যাপে দেখুন ↗</a
+          >
+        </div>
+      </section>
+      <section class="closing">
+        <div class="ornament">✦ ❀ ✦</div>
+        <h2
+          data-bn="আপনাদের অপেক্ষায় রইলাম"
+          data-en="We look forward to celebrating with you"
+        >
+          আপনাদের অপেক্ষায় রইলাম
+        </h2>
+        <p
+          data-bn="আপনাদের উপস্থিতিই আমাদের আনন্দকে পূর্ণতা দেবে।<br>ভালোবাসা ও শ্রদ্ধাসহ — দুই পরিবার"
+          data-en="Your presence will make our happiness complete.<br>With love and regards — Both families"
+        >
+          আপনাদের উপস্থিতিই আমাদের আনন্দকে পূর্ণতা দেবে।<br />ভালোবাসা ও
+          শ্রদ্ধাসহ — দুই পরিবার
+        </p>
+      </section>
+    </main>
+    <footer
+      class="footer"
+      data-bn="ভালোবাসায় তৈরি • খুকু & সৌমিত্র • ২০২৭"
+      data-en="Made with love • Khuku & Soumitra • 2027"
+    >
+      ভালোবাসায় তৈরি • খুকু &amp; সৌমিত্র • ২০২৭
+    </footer>
+    <audio id="shehnaiMusic" src="shehnai.mp3" preload="auto" loop></audio>
+    <script>
+      // Floating petals
+      const petalBox = document.getElementById("petals");
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement("i");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDuration = 10 + Math.random() * 15 + "s";
+        p.style.animationDelay = -Math.random() * 22 + "s";
+        p.style.setProperty("--drift", Math.random() * 180 - 90 + "px");
+        p.style.transform = "scale(" + (0.55 + Math.random() * 0.9) + ")";
+        petalBox.appendChild(p);
+      }
+      // Wedding countdown — India Standard Time
+      const weddingDate = new Date("2027-02-12T23:35:00+05:30").getTime();
+      function tick() {
+        let d = Math.max(0, weddingDate - Date.now());
+        document.getElementById("days").textContent = Math.floor(d / 86400000);
+        document.getElementById("hours").textContent = Math.floor(
+          (d % 86400000) / 3600000,
+        );
+        document.getElementById("mins").textContent = Math.floor(
+          (d % 3600000) / 60000,
+        );
+        document.getElementById("secs").textContent = Math.floor(
+          (d % 60000) / 1000,
+        );
+      }
+      tick();
+      setInterval(tick, 1000);
+      let language = "bn";
+      function toggleLang() {
+        language = language === "bn" ? "en" : "bn";
+        document.querySelectorAll("[data-bn]").forEach((el) => {
+          el.innerHTML = el.dataset[language];
+        });
+        document.getElementById("langBtn").textContent =
+          language === "bn" ? "English" : "বাংলা";
+      }
+      // Traditional shehnai music. Place the licensed audio file named shehnai.mp3
+      // in the same folder as this HTML file. Browsers require a first interaction
+      // before autoplay with sound is permitted.
+      const shehnai = document.getElementById("shehnaiMusic");
+      async function startShehnai() {
+        if (!shehnai || !shehnai.paused) return;
+        try {
+          shehnai.volume = 0.42;
+          await shehnai.play();
+        } catch (e) {
+          /* Audio file may not yet be added or autoplay may be blocked. */
+        }
+      }
+      window.addEventListener("pointerdown", startShehnai, { once: true });
+      window.addEventListener("keydown", startShehnai, { once: true });
+    </script>
+    <footer class="crafted-footer">
+    Crafted with love & Care by 
+    <p></p> -- Joyasri Jana ❤️
+</footer>
+
+<style>
+.crafted-footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #d4af67;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+</style>
+  </body>
+</html>
